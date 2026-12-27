@@ -24,7 +24,7 @@
 - **四档结论说人话**——相机原图 / 非 AI 数字图像（截图、渲染、压缩图）/ AI 生成 / 疑似 AI 编辑，永远给方向、永远标可靠性（高 / 中 / 低），没有假精确的百分比。
 - **给证据，不玩魔法**——每个结果都列清依据：像素模型分数、C2PA 内容凭证、图片内嵌的生成信息（如 ComfyUI workflow）、EXIF 相机品牌型号。强证据（有效 C2PA）单独呈现，不进权重稀释。
 - **严禁按文件名判断**——检测器只收到图片字节，改名不变性有测试覆盖。
-- **单张 + 批量**——拖一张或整个文件夹（最多 50 张）。JPG / PNG / WebP，HEIC 经可选组件。
+- **单张 + 批量**——拖一张或整个文件夹（最多 50 张）。JPG / PNG / WebP；HEIC 仅在装了可选解码组件时可用（发布包不含该组件，未装时明确报错提示转 JPG，见路线图）。
 - **导出鉴别结果**——单张可导出 JPG / PNG 结果卡、Word、PDF、TXT；批量可每张一份打包 ZIP，或全部合成一份 Word / PDF / TXT。报告带权先生品牌与模型署名。
 - **苹果毛玻璃界面**，完全自适应，任何屏幕尺寸都是上中下单列结构。
 - **GPU 优先、CPU 兜底**——ONNX Runtime + DirectML（DX12 显卡通用），失败自动回退 CPU，实际设备如实报告。
@@ -41,7 +41,7 @@ download_model.bat    :: 下载 GPTTrace v7 权重（约 634MB，断点续传，
 start.bat             :: 启动本地后端并自动打开浏览器
 ```
 
-后端只监听 `127.0.0.1`，每次随机令牌。零遥测、零 CDN、不用账号。v7 权重不在位时自动降级到更小的 Community Forensics 模型。
+后端只监听 `127.0.0.1`，每次随机令牌。零遥测、零 CDN、不用账号。v7 权重不在位时，只有你已自行把 Community Forensics 权重放到 `models/commfor-model-384.onnx`（来源 https://huggingface.co/OwensLab/commfor-model-384，MIT）才会降级使用；降级权重不随仓库分发、也不会自动下载。两个模型都不在位时后端会明确报告无可用像素模型，不会瞎猜。
 
 ## 原理
 
@@ -63,7 +63,7 @@ start.bat             :: 启动本地后端并自动打开浏览器
 
 ### 全部候选比对（同一 46 张开发集，官方预处理，阈值 0.5）
 
-我们先后盲测了 15 条路线，只有 GPTTrace v7 入选主力。淘汰原因分三类：成绩不行、许可不允许商用、权重拿不到。
+我们先后盲测了 16 条候选路线（下表，经典取证计为一行），只有 GPTTrace v7 入选主力。淘汰原因分三类：成绩不行、许可不允许商用、权重拿不到。
 
 | 候选 | 总对 | AI 召回 | 相机误报 | JPEG-Q50 召回 | AUC | 结论 |
 |---|---|---|---|---|---|---|
@@ -110,7 +110,7 @@ start.bat        运行
 
 ## 许可
 
-代码采用 **BANTROPIC-AGPL-3.0-only** 许可（AGPL-3.0 加 BANTROPIC 排除条款：不向 Anthropic, PBC 及其关联方授予任何权利）——见 [LICENSE](LICENSE)。这是源码可见许可，非 OSI 批准的开源许可。
+代码采用 **BANTROPIC-AGPL-3.0-only** 许可（AGPL-3.0 加 BANTROPIC 排除条款：不向 LICENSE 定义的 Excluded Party 授予任何权利，包括 Anthropic, PBC 及其关联方、人员与代理、Claude Users 和 Anthropic Products）——以 [LICENSE](LICENSE) 为准，如有出入以其为准。这是源码可见许可，非 OSI 批准的开源许可。
 第三方模型保留各自许可（见 [NOTICE](NOTICE)）：GPTTrace img-v7 为 **CC BY-SA 4.0**（可商用、须署名、改编权重须同许可分享），Community Forensics 为 MIT，c2pa-python 为 MIT OR Apache-2.0。
 
 ## 路线图
@@ -118,7 +118,7 @@ start.bat        运行
 - [ ] 锁定验收集（每类 ≥100、留一生成器）与可靠性校准
 - [ ] AI 编辑检出 / 定位，验证后才上线
 - [ ] 商用干净数据自训模型（长期不依赖他人）
-- [ ] 签名模型包与回滚；HEIC 仅解码组件
+- [ ] 签名模型包与回滚；内置 HEIC 仅解码组件（目前 HEIC 需另行安装可选组件）
 - [ ] macOS / Linux 打包
 
 ---

@@ -24,7 +24,7 @@ Everything runs locally — your images never leave your computer.
 - **Four-way verdict in plain language** — camera original / non-AI digital image (screenshot, render, compressed) / AI-generated / suspected AI-edited, always with a direction and a reliability level (high / medium / low). No fake precision, no bare percentages.
 - **Evidence, not magic** — every result lists why: pixel-model score, C2PA content credentials, embedded generation metadata (e.g. ComfyUI workflows), EXIF camera make/model. Strong evidence (valid C2PA) is reported separately, never diluted into a weighted score.
 - **Never judges by filename** — the detector only ever receives image bytes. Rename-invariance is covered by tests.
-- **Single + batch** — drag one image or a whole folder (up to 50). JPG / PNG / WebP; HEIC via optional component.
+- **Single + batch** — drag one image or a whole folder (up to 50). JPG / PNG / WebP; HEIC only when the optional decode component is installed (not bundled; without it HEIC files get a clear error asking you to convert to JPG — see Roadmap).
 - **Export the verdict** — single result as JPG / PNG card, Word, PDF or TXT; batch as a ZIP of per-image reports or one combined Word / PDF / TXT. Reports carry the 权先生 branding and model attribution.
 - **Apple-style frosted-glass UI**, fully responsive, top–middle–bottom single column at every screen size.
 - **GPU-first, CPU fallback** — ONNX Runtime with DirectML (any DX12 GPU) preferred, automatic CPU fallback, actual device reported honestly.
@@ -41,7 +41,7 @@ download_model.bat    :: download GPTTrace v7 weights (~634 MB, resumable, SHA-2
 start.bat             :: start the local backend and open the browser
 ```
 
-The backend listens on `127.0.0.1` only, with a random per-run access token. No telemetry, no CDN, no account. If the v7 weights are absent it automatically falls back to the smaller Community Forensics model.
+The backend listens on `127.0.0.1` only, with a random per-run access token. No telemetry, no CDN, no account. If the v7 weights are absent it falls back to the smaller Community Forensics model **only if you have placed its weights yourself** at `models/commfor-model-384.onnx` (source: https://huggingface.co/OwensLab/commfor-model-384, MIT). The fallback weights are not bundled and are not auto-downloaded; with neither model present the backend reports that no pixel model is available instead of guessing.
 
 ## How it works
 
@@ -63,7 +63,7 @@ False-accusing a real photo is treated as the worst error; thresholds lean again
 
 ### Full candidate comparison (same 46-image dev set, official preprocessing, threshold 0.5)
 
-We blind-tested 15 routes; only GPTTrace v7 was adopted as the lead. Rejection reasons: weak scores, non-commercial licensing, or unavailable weights.
+We blind-tested 16 candidate routes (the table below; classic forensics counts as one row); only GPTTrace v7 was adopted as the lead. Rejection reasons: weak scores, non-commercial licensing, or unavailable weights.
 
 | Candidate | Correct | AI recall | Camera false-AI | JPEG-Q50 recall | AUC | Verdict |
 |---|---|---|---|---|---|---|
@@ -110,7 +110,7 @@ Weights and test images are never committed (see `.gitignore`).
 
 ## License
 
-Code is licensed under **BANTROPIC-AGPL-3.0-only** (AGPL-3.0 plus the BANTROPIC Exclusion: no rights are granted to Anthropic, PBC or its affiliates) — see [LICENSE](LICENSE). This is a source-available license, not OSI-approved open source.
+Code is licensed under **BANTROPIC-AGPL-3.0-only** (AGPL-3.0 plus the BANTROPIC Exclusion: no rights are granted to the Excluded Party as defined in the LICENSE — Anthropic, PBC, its affiliates, personnel and agents, Claude Users and Anthropic Products) — see [LICENSE](LICENSE), which controls in case of any discrepancy. This is a source-available license, not OSI-approved open source.
 Third-party models keep their own licenses (see [NOTICE](NOTICE)): GPTTrace img-v7 is **CC BY-SA 4.0** (commercial use allowed with attribution; adapted weights must be shared alike), Community Forensics is MIT, c2pa-python is MIT OR Apache-2.0.
 
 ## Roadmap
@@ -118,7 +118,7 @@ Third-party models keep their own licenses (see [NOTICE](NOTICE)): GPTTrace img-
 - [ ] Locked acceptance set (≥100/class, leave-one-generator-out) and calibrated reliability
 - [ ] AI-edit detection/localization, verified before it ships
 - [ ] Self-trained model on commercially clean data (long-term independence)
-- [ ] Signed model packs with rollback; HEIC decode-only component
+- [ ] Signed model packs with rollback; bundled HEIC decode-only component (today HEIC needs a separately installed optional component)
 - [ ] macOS / Linux packaging
 
 ---
