@@ -67,6 +67,31 @@ Blind test on our 46-image development set (19 AI-generated / 21 camera original
 
 False-accusing a real photo is treated as the worst error; thresholds lean against it. Unknown generators, heavy compression and screenshots may still yield low reliability — the result says so instead of pretending.
 
+### Full candidate comparison (same 46-image dev set, official preprocessing, threshold 0.5)
+
+We blind-tested 15 routes; only GPTTrace v7 was adopted as the lead. Rejection reasons: weak scores, non-commercial licensing, or unavailable weights.
+
+| Candidate | Correct | AI recall | Camera false-AI | JPEG-Q50 recall | AUC | Verdict |
+|---|---|---|---|---|---|---|
+| **GPTTrace img-v7** | **44/46** | **18/19** | **0/21** | **19/19** | **0.992** | ✅ Lead model (CC BY-SA) |
+| RAIW v12 | 41/46 | 15/19 | 0/21 | 13/19 | 0.973 | Training data undisclosed; commercial use pending author confirmation |
+| Thermostatic frontier | 40/46 | 19/19 | 2/21 | 18/19 | 0.977 | ❌ Trained on non-commercial OpenFake data |
+| Smaug | 38/46 | 15/19 | 0/21 | 10/19 | 0.865 | 4/6 digital false-AI, ~12s/image, data undisclosed |
+| Community Forensics-384 | 36/46 | 10/19 | 0/21 | 1/19 | 0.932 | ✅ Kept as fallback (MIT) |
+| DDA | 35/46 | 15/19 | 3/21 | 3/19 | 0.879 | Camera false alarms, collapses under JPEG, 1.25GB |
+| CommFor-224 | 34/46 | — | — | — | 0.836 | Highly correlated with 384 |
+| imdet PE-small | 34/46 | 13/19 | 1/21 | 11/19 | 0.848 | 5/6 digital false-AI, face-oriented |
+| Detectra v3 | 31/46 | 6/19 | 0/21 | 8/19 | 0.823 | Weak recall, data licence doubtful |
+| GPTTrace cf-ft-v1 | 30/46 | 8/19 | 3/21 | 5/19 | 0.739 | Worse than base CommFor, camera false alarms |
+| EmpirioLabs | 30/46 | 7/19 | 2/21 | 7/19 | 0.694 | Cleanest data licence, weak scores |
+| RINE | 26/46 | 7/19 | 5/21 | — | 0.520 | Near-random |
+| SPAI (official resize variant) | 25/46 | 9/19 | 9/21 | — | 0.667 | Suspected systematic false alarms on phone computational photography |
+| ClipBased-SID | — | 0/19 | — | — | 0.271 | Direction reversed, training-domain mismatch |
+| Classic forensics (self-implemented) | — | — | — | — | 0.18–0.45 | Direction reversed |
+| CapCheck CIFAKE ViT | — | — | 19/21 | — | — | Flags nearly all camera originals |
+
+Excluded without testing: TruFor / Effort / B-Free (non-commercial), AIDE (licence conflict), NPR / DIRE / AEROBLADE (no licence), Mesorch-P (non-commercial weights), SAFIRE (official weights not downloadable; AI-edit localization remains unverified), SuSy (outdated). Self-reported leaderboards proved unreliable — several candidates claiming 95%+ dropped sharply on our dev set, so we only trust our own blind tests.
+
 ## Privacy
 
 - 100% local and offline after model download; images never leave the machine.
