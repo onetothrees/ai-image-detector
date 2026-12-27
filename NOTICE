@@ -1,0 +1,32 @@
+AI Image Detector (权先生 AI 图片鉴别器)
+Copyright (c) 2026 the project author. Code license: see LICENSE (pending final choice).
+
+Third-party models and components
+==================================
+
+1. GPTTrace img-v7 (main pixel detector)
+   Author: nakas / andrewnakas
+   Source: https://huggingface.co/nakas/gpttrace-img-v7
+   License: Creative Commons Attribution-ShareAlike 4.0 International
+            (CC BY-SA 4.0) https://creativecommons.org/licenses/by-sa/4.0/
+   Usage: weights are NOT included in this repository. They are downloaded
+          by the user at runtime (download_model.bat) from the official
+          source, verified by SHA-256, and used unmodified. Any adapted
+          version of those weights must be shared under CC BY-SA 4.0.
+
+2. Community Forensics commfor-model-384 (fallback pixel detector)
+   Authors: Jeongsoo Park, Andrew Owens (OwensLab)
+   Source: https://huggingface.co/OwensLab/commfor-model-384
+           https://github.com/JeongsooP/Community-Forensics
+   License: MIT
+   Usage: weights are NOT included in this repository; preprocessing is
+          re-implemented from the official description.
+
+3. c2pa-python (C2PA content-credentials verification)
+   Source: https://github.com/contentauth/c2pa-python
+   License: MIT OR Apache-2.0
+
+4. ONNX Runtime / onnxruntime-directml - MIT (Microsoft)
+5. Pillow - MIT-CMU; NumPy - BSD-3-Clause (and bundled components);
+   cryptography - Apache-2.0 OR BSD-3-Clause.
+   Full license texts ship with each package installed by pip.

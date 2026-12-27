@@ -1,0 +1,9 @@
+# AI Image Detector runtime dependencies (Windows).
+# Install inside a virtual environment: see setup_venv.bat / README.
+# onnxruntime-directml gives GPU acceleration via DirectML (DX12)
+# with automatic CPU fallback in product code.
+onnxruntime-directml>=1.20
+numpy>=1.26,<2.5
+Pillow>=10.0
+c2pa-python>=0.30
+cryptography>=42.0

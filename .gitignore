@@ -1,0 +1,32 @@
+# Virtual environments and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Model weights: never commit (downloaded at runtime, hash-verified)
+models/
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+
+# Images / test data: never commit
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+*.heif
+test-picture/
+
+# Secrets and local config
+.env
+*.key
+*.pem
+credentials*
+
+# Build artifacts
+dist/
+build/
+*.zip

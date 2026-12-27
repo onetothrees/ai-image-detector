@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="160" viewBox="0 0 760 160">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5ac8fa"/><stop offset=".55" stop-color="#0a84ff"/><stop offset="1" stop-color="#bf5af2"/>
+    </linearGradient>
+    <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".5"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".06"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- icon A: magnifier + pupil, glass tile -->
+  <rect x="10" y="10" width="140" height="140" rx="34" fill="url(#g)"/>
+  <rect x="10" y="10" width="140" height="140" rx="34" fill="url(#gl)"/>
+  <rect x="11" y="11" width="138" height="138" rx="33" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="1.5"/>
+  <circle cx="72" cy="72" r="31" fill="none" stroke="#fff" stroke-width="11"/>
+  <circle cx="72" cy="72" r="10.5" fill="#fff"/>
+  <line x1="94" y1="94" x2="118" y2="118" stroke="#fff" stroke-width="13" stroke-linecap="round"/>
+  <!-- brand: 权先生 -->
+  <text x="172" y="98" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="44" font-weight="700" letter-spacing="5" fill="#1d1d1f">权先生</text>
+  <!-- divider -->
+  <line x1="352" y1="42" x2="352" y2="118" stroke="#c7c7cc" stroke-width="2"/>
+  <!-- product name beside -->
+  <text x="378" y="98" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="40" font-weight="600" letter-spacing="3" fill="#3a3a3c">AI 图片鉴别器</text>
+</svg>
