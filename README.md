@@ -58,12 +58,6 @@ Phone computational photography (night mode, portrait, HDR) still counts as came
 
 Blind test on our 46-image development set (19 AI-generated / 21 camera originals / 6 non-AI digital), random-hash filenames, detector receives bytes only. **This is a development set used for model selection — not a locked acceptance set — and reliability levels are not yet calibrated.** A larger locked acceptance set is being assembled; claims will be updated against it.
 
-| Model (pixel only, threshold 0.5) | Correct | AI recall | Camera false-AI | JPEG-Q50 recall | Screenshot-sim recall | AUC |
-|---|---|---|---|---|---|---|
-| Community Forensics-384 (previous main) | 36/46 | 10/19 | 0/21 | 1/19 | 5/19 | 0.932 |
-| RAIW v12 | 41/46 | 15/19 | 0/21 | 13/19 | 7/19 | 0.973 |
-| **GPTTrace img-v7 (current main)** | **44/46** | **18/19** | **0/21** | **19/19** | **18/19** | **0.992** |
-| **Full product (v7 + metadata evidence, via real HTTP API)** | **45/46** | **19/19** | **0/21** | — | — | — |
 
 False-accusing a real photo is treated as the worst error; thresholds lean against it. Unknown generators, heavy compression and screenshots may still yield low reliability — the result says so instead of pretending.
 
@@ -74,6 +68,7 @@ We blind-tested 15 routes; only GPTTrace v7 was adopted as the lead. Rejection r
 | Candidate | Correct | AI recall | Camera false-AI | JPEG-Q50 recall | AUC | Verdict |
 |---|---|---|---|---|---|---|
 | **GPTTrace img-v7** | **44/46** | **18/19** | **0/21** | **19/19** | **0.992** | ✅ Lead model (CC BY-SA) |
+| **Full product (v7 + metadata evidence, via real HTTP API)** | **45/46** | **19/19** | **0/21** | — | — | ✅ Screenshot-sim recall 18/19 (v7 alone) |
 | RAIW v12 | 41/46 | 15/19 | 0/21 | 13/19 | 0.973 | Training data undisclosed; commercial use pending author confirmation |
 | Thermostatic frontier | 40/46 | 19/19 | 2/21 | 18/19 | 0.977 | ❌ Trained on non-commercial OpenFake data |
 | Smaug | 38/46 | 15/19 | 0/21 | 10/19 | 0.865 | 4/6 digital false-AI, ~12s/image, data undisclosed |
