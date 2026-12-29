@@ -97,9 +97,9 @@ Excluded without testing: TruFor / Effort / B-Free (non-commercial), AIDE (licen
 ## Repository layout
 
 ```
-app/产品/        backend + frosted-glass UI + export (stdlib http.server, no web framework)
+app/product/        backend + frosted-glass UI + export (stdlib http.server, no web framework)
 app/launcher.py  Windows entry: starts backend, opens browser when ready
-eval/评测框架/    blind-test / degradation-chain / metrics framework (bytes-only interface)
+eval/eval_framework/    blind-test / degradation-chain / metrics framework (bytes-only interface)
 docs/assets/     logo and screenshots
 setup_venv.bat   create .venv + install dependencies
 download_model.bat / .py   fetch GPTTrace v7 weights from Hugging Face, SHA-256 verified

@@ -97,9 +97,9 @@ start.bat             :: 启动本地后端并自动打开浏览器
 ## 仓库结构
 
 ```
-app/产品/        后端 + 毛玻璃界面 + 导出（标准库 http.server，无 Web 框架）
+app/product/        后端 + 毛玻璃界面 + 导出（标准库 http.server，无 Web 框架）
 app/launcher.py  Windows 入口：启动后端、就绪后开浏览器
-eval/评测框架/    盲测 / 破坏链 / 指标框架（只收 bytes 接口）
+eval/eval_framework/    盲测 / 破坏链 / 指标框架（只收 bytes 接口）
 docs/assets/     LOGO 与截图
 setup_venv.bat   建 .venv + 装依赖
 download_model.bat / .py   从 Hugging Face 拉 GPTTrace v7 权重，SHA-256 校验

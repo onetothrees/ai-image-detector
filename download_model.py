@@ -5,7 +5,7 @@
 作者 nakas / andrewnakas；本产品原样使用未改编该权重）。
 文件 onnx/model_fp16w.onnx，633,575,167 B，
 SHA256 879949bf015d0e2556d26f54eb588ed60097dba15b25cd5e3dfc5627c99019d2。
-用法：python 下载GPTTrace模型.py [模型目录]（默认脚本同级 models/，
+用法：python download_gpttrace_model.py [模型目录]（默认脚本同级 models/，
 或上级目录的 models/）。下载中断重跑即续传；哈希不对绝不启用。
 """
 import hashlib
